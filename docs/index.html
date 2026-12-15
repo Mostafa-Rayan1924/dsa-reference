@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Data Structures &amp; Algorithms — مرجع المذاكرة</title>
+<meta name="description" content="مرجع عربي لـ Data Structures و Algorithms بكود JavaScript وتمارين محلولة."/>
+<meta name="theme-color" content="#05080e"/>
+<script>(function(){try{var t=localStorage.getItem("dsa:theme");document.documentElement.setAttribute("data-theme",t?JSON.parse(t):"dark");}catch(e){}})();</script>
+<link rel="stylesheet" href="./assets/fonts.css"/>
+<link rel="stylesheet" href="./assets/style.css"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%25230a1020%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22monospace%22%20font-size%3D%2226%22%20fill%3D%22%25238ea2ff%22%20text-anchor%3D%22middle%22%3EDS%3C%2Ftext%3E%3C%2Fsvg%3E"/>
+</head>
+<body class="home">
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./index.html">
+      <span class="logo">DS</span>
+      <span>Data Structures &amp; Algorithms<small>مرجع المذاكرة — JavaScript</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="تبديل الوضع الليلي والنهاري" title="Dark / Light (T)">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="read-progress"><i></i></div>
+<main>
+  <section class="hero"><div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>مرجع مذاكرة · 26 درس · JavaScript</span>
+      <h1>كل الـ <span class="grad">Data Structures</span><br/>والـ <span class="grad">Algorithms</span> في مكان واحد</h1>
+      <p class="lede">شرح عربي مركّز، كود JavaScript ظاهر ومقروء، رسومات دقيقة، وتمارين محلولة خطوة بخطوة — من أول Big O لحد Bellman-Ford.</p>
+      <div class="hero-stats">
+        <div class="stat"><b>26</b> درس</div>
+        <div class="stat"><b>52</b> تمرين محلول</div>
+        <div class="stat"><b>4</b> أقسام</div>
+        <div class="stat"><b>JS</b> كل الأكواد</div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="bar"><i></i><i></i><i></i><span>binary-search.js</span></div>
+      <pre><span class="ln" data-n="1"><span class="tok-com">// array + binary search = O(log n)</span></span><span class="ln" data-n="2"><span class="tok-key">const</span> arr <span class="tok-punc">=</span> <span class="tok-punc">[</span><span class="tok-num">2</span><span class="tok-punc">,</span> <span class="tok-num">5</span><span class="tok-punc">,</span> <span class="tok-num">8</span><span class="tok-punc">,</span> <span class="tok-num">12</span><span class="tok-punc">,</span> <span class="tok-num">16</span><span class="tok-punc">,</span> <span class="tok-num">23</span><span class="tok-punc">,</span> <span class="tok-num">38</span><span class="tok-punc">,</span> <span class="tok-num">56</span><span class="tok-punc">];</span></span><span class="ln" data-n="3"> </span><span class="ln" data-n="4"><span class="tok-key">function</span> <span class="tok-fn">binarySearch</span><span class="tok-punc">(</span>a<span class="tok-punc">,</span> target<span class="tok-punc">)</span> <span class="tok-punc">{</span></span><span class="ln" data-n="5">  <span class="tok-key">let</span> lo <span class="tok-punc">=</span> <span class="tok-num">0</span><span class="tok-punc">,</span> hi <span class="tok-punc">=</span> a<span class="tok-punc">.</span>length <span class="tok-punc">-</span> <span class="tok-num">1</span><span class="tok-punc">;</span></span><span class="ln hl" data-n="6">  <span class="tok-key">while</span> <span class="tok-punc">(</span>lo <span class="tok-punc">&lt;=</span> hi<span class="tok-punc">)</span> <span class="tok-punc">{</span></span><span class="ln hl" data-n="7">    <span class="tok-key">const</span> mid <span class="tok-punc">=</span> <span class="tok-punc">(</span>lo <span class="tok-punc">+</span> hi<span class="tok-punc">)</span> <span class="tok-punc">&gt;&gt;</span> <span class="tok-num">1</span><span class="tok-punc">;</span></span><span class="ln" data-n="8">    <span class="tok-key">if</span> <span class="tok-punc">(</span>a<span class="tok-punc">[</span>mid<span class="tok-punc">]</span> <span class="tok-punc">===</span> target<span class="tok-punc">)</span> <span class="tok-key">return</span> mid<span class="tok-punc">;</span></span><span class="ln" data-n="9">    <span class="tok-key">if</span> <span class="tok-punc">(</span>a<span class="tok-punc">[</span>mid<span class="tok-punc">]</span> <span class="tok-punc">&lt;</span> target<span class="tok-punc">)</span> lo <span class="tok-punc">=</span> mid <span class="tok-punc">+</span> <span class="tok-num">1</span><span class="tok-punc">;</span></span><span class="ln" data-n="10">    <span class="tok-key">else</span> hi <span class="tok-punc">=</span> mid <span class="tok-punc">-</span> <span class="tok-num">1</span><span class="tok-punc">;</span></span><span class="ln" data-n="11">  <span class="tok-punc">}</span></span><span class="ln" data-n="12">  <span class="tok-key">return</span> <span class="tok-punc">-</span><span class="tok-num">1</span><span class="tok-punc">;</span></span><span class="ln" data-n="13"><span class="tok-punc">}</span></span><span class="ln" data-n="14"> </span><span class="ln" data-n="15"><span class="tok-fn">binarySearch</span><span class="tok-punc">(</span>arr<span class="tok-punc">,</span> <span class="tok-num">23</span><span class="tok-punc">);</span> <span class="tok-com">// 5</span></span></pre>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" placeholder="دوّر على درس أو كلمة مفتاحية… (مثال: heap, sort, BFS)" data-search aria-label="بحث في الدروس"/>
+        <kbd>/</kbd>
+      </label>
+      <div class="chips" role="group" aria-label="فلترة بالأقسام">
+        <button class="chip" data-filter="all" aria-pressed="true" type="button">الكل</button>
+        <button class="chip" data-filter="foundations" aria-pressed="false" type="button">الأساسيات</button><button class="chip" data-filter="sorting" aria-pressed="false" type="button">خوارزميات الترتيب</button><button class="chip" data-filter="trees" aria-pressed="false" type="button">الشجر والـ Heap</button><button class="chip" data-filter="graphs" aria-pressed="false" type="button">الجراف وأقصر طريق</button>
+      </div>
+    </div>
+    <p style="margin:14px 2px 0;font-size:12.5px;color:var(--faint)"><span data-count>26</span> درس ظاهر · اضغط على أي كارت تفتحه</p>
+    <section data-section>
+      <div class="section-head"><h2>الأساسيات <span style="color:var(--faint);font-weight:500;font-size:14px">Foundations</span></h2><span class="line"></span><span class="count">6 دروس</span></div>
+      <div class="grid"><a class="card" href="lessons/01-algorithms-data-structures.html" data-card="01-algorithms-data-structures" data-cat="foundations" data-search-text="algorithms &amp; data structures الفرق بين الـ algorithm والـ data structure، وليه اختيار الاتنين هو اللي بيحدد سرعة البرنامج. algorithm data structure adt complexity array set operations الأساسيات">
+      <div class="card-top"><span class="card-num">01</span><span class="card-cat">الأساسيات</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Algorithms &amp; Data Structures</h3>
+      <p>الفرق بين الـ algorithm والـ data structure، وليه اختيار الاتنين هو اللي بيحدد سرعة البرنامج.</p>
+      <div class="card-foot"><span>~9 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/02-big-o-notation.html" data-card="02-big-o-notation" data-cat="foundations" data-search-text="big o notation إزاي تقيس سرعة الكود من غير ساعة: نمو الوقت مع كبر الـ input، وأشهر المراتب وقواعد الحساب. big o complexity time complexity space complexity log n growth الأساسيات">
+      <div class="card-top"><span class="card-num">02</span><span class="card-cat">الأساسيات</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Big O Notation</h3>
+      <p>إزاي تقيس سرعة الكود من غير ساعة: نمو الوقت مع كبر الـ input، وأشهر المراتب وقواعد الحساب.</p>
+      <div class="card-foot"><span>~11 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/03-search-algorithms.html" data-card="03-search-algorithms" data-cat="foundations" data-search-text="search algorithms البحث الخطي والبحث الثنائي: إمتى تستخدم كل واحد، الكود، وأخطاء الـ off-by-one الشهيرة. linear search binary search sorted log n off-by-one lower bound الأساسيات">
+      <div class="card-top"><span class="card-num">03</span><span class="card-cat">الأساسيات</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Search Algorithms</h3>
+      <p>البحث الخطي والبحث الثنائي: إمتى تستخدم كل واحد، الكود، وأخطاء الـ off-by-one الشهيرة.</p>
+      <div class="card-foot"><span>~10 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/04-array-vs-linked-list.html" data-card="04-array-vs-linked-list" data-cat="foundations" data-search-text="array vs. linked list التخزين المتصل مقابل الـ nodes المترابطة بالمؤشرات، وتكلفة كل عملية في الاتنين. array linked list node pointer contiguous insert delete reverse الأساسيات">
+      <div class="card-top"><span class="card-num">04</span><span class="card-cat">الأساسيات</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Array Vs. Linked List</h3>
+      <p>التخزين المتصل مقابل الـ nodes المترابطة بالمؤشرات، وتكلفة كل عملية في الاتنين.</p>
+      <div class="card-foot"><span>~11 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/05-queue-vs-stack.html" data-card="05-queue-vs-stack" data-cat="foundations" data-search-text="queue vs stack lifo و fifo، تنفيذهم في javascript من غير أخطاء الأداء، واستخدامات كل واحد في الكود الحقيقي. stack queue lifo fifo push pop enqueue dequeue parentheses الأساسيات">
+      <div class="card-top"><span class="card-num">05</span><span class="card-cat">الأساسيات</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Queue Vs Stack</h3>
+      <p>LIFO و FIFO، تنفيذهم في JavaScript من غير أخطاء الأداء، واستخدامات كل واحد في الكود الحقيقي.</p>
+      <div class="card-foot"><span>~10 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/06-hash-table-vs-set.html" data-card="06-hash-table-vs-set" data-cat="foundations" data-search-text="hash table vs set إزاي الـ hashing بيوصل لعنصر في خطوة واحدة، والفرق بين map و set و object في javascript. hash table hash set map set collision bucket o(1) two sum الأساسيات">
+      <div class="card-top"><span class="card-num">06</span><span class="card-cat">الأساسيات</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Hash Table Vs Set</h3>
+      <p>إزاي الـ hashing بيوصل لعنصر في خطوة واحدة، والفرق بين Map و Set و Object في JavaScript.</p>
+      <div class="card-foot"><span>~11 د</span><span class="ex">2 تمارين</span></div>
+    </a></div>
+    </section>
+<section data-section>
+      <div class="section-head"><h2>خوارزميات الترتيب <span style="color:var(--faint);font-weight:500;font-size:14px">Sorting</span></h2><span class="line"></span><span class="count">8 دروس</span></div>
+      <div class="grid"><a class="card" href="lessons/07-selection-sort-js.html" data-card="07-selection-sort-js" data-cat="sorting" data-search-text="selection sort (js) اختار الأصغر وحطه في مكانه: أبسط فكرة ترتيب، وثابت الأداء مهما كانت البيانات. selection sort sorting swap o(n^2) in-place unstable خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">07</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Selection Sort (JS)</h3>
+      <p>اختار الأصغر وحطه في مكانه: أبسط فكرة ترتيب، وثابت الأداء مهما كانت البيانات.</p>
+      <div class="card-foot"><span>~8 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/08-insertion-sort-js.html" data-card="08-insertion-sort-js" data-cat="sorting" data-search-text="insertion sort (js) زي ما بترتب كروت في إيدك: بتاخد عنصر وتحشره في مكانه الصح وسط اللي مرتب. الأفضل في البيانات شبه المرتبة. insertion sort sorting stable adaptive online shift خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">08</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Insertion Sort (JS)</h3>
+      <p>زي ما بترتب كروت في إيدك: بتاخد عنصر وتحشره في مكانه الصح وسط اللي مرتب. الأفضل في البيانات شبه المرتبة.</p>
+      <div class="card-foot"><span>~9 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/09-bubble-sort-js.html" data-card="09-bubble-sort-js" data-cat="sorting" data-search-text="bubble sort (js) بدّل كل عنصرين متجاورين لو مقلوبين، وأكبر عنصر بيطلع لآخره في كل لفة. بطيء، بس أفضل مكان تفهم منه المقارنة والتبديل. bubble sort sorting swap adjacent early exit stable خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">09</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Bubble Sort (JS)</h3>
+      <p>بدّل كل عنصرين متجاورين لو مقلوبين، وأكبر عنصر بيطلع لآخره في كل لفة. بطيء، بس أفضل مكان تفهم منه المقارنة والتبديل.</p>
+      <div class="card-foot"><span>~8 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/10-quick-sort-js.html" data-card="10-quick-sort-js" data-cat="sorting" data-search-text="quick sort (js) اختار pivot، واقسم الـ array لجزئين: أصغر منه وأكبر منه، وكرر. الأسرع عمليًا في معظم الحالات. quicksort pivot partition lomuto divide and conquer in-place quickselect خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">10</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Quick Sort (JS)</h3>
+      <p>اختار pivot، واقسم الـ array لجزئين: أصغر منه وأكبر منه، وكرر. الأسرع عمليًا في معظم الحالات.</p>
+      <div class="card-foot"><span>~13 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/11-merge-sort-js.html" data-card="11-merge-sort-js" data-cat="sorting" data-search-text="merge sort (js) قسّم لنصين، رتّب كل نص، وادمجهم. مضمون o(n log n) في كل الحالات، ومستقر، بس محتاج مساحة زيادة. merge sort divide and conquer merge stable o(n log n) recursion inversions خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">11</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Merge Sort (JS)</h3>
+      <p>قسّم لنصين، رتّب كل نص، وادمجهم. مضمون O(n log n) في كل الحالات، ومستقر، بس محتاج مساحة زيادة.</p>
+      <div class="card-foot"><span>~12 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/12-count-sort-js.html" data-card="12-count-sort-js" data-cat="sorting" data-search-text="count sort (js) ترتيب من غير مقارنات: عدّ كل قيمة، وبعدين اكتبها بالترتيب. أسرع من o(n log n) لو نطاق القيم صغير. counting sort non-comparison stable range o(n+k) negative numbers خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">12</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Count Sort (JS)</h3>
+      <p>ترتيب من غير مقارنات: عدّ كل قيمة، وبعدين اكتبها بالترتيب. أسرع من O(n log n) لو نطاق القيم صغير.</p>
+      <div class="card-foot"><span>~10 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/13-radix-sort-js.html" data-card="13-radix-sort-js" data-cat="sorting" data-search-text="radix sort (js) رتّب رقم رقم: من خانة الآحاد للعشرات للمئات. بيعيد استخدام count sort على كل خانة، ومن غير مقارنات. radix sort lsd counting sort digits stable base 10 o(d(n+b)) خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">13</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Radix Sort (JS)</h3>
+      <p>رتّب رقم رقم: من خانة الآحاد للعشرات للمئات. بيعيد استخدام count sort على كل خانة، ومن غير مقارنات.</p>
+      <div class="card-foot"><span>~11 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/19-heap-sort-js-heapifyup-heapifydown-buildheap.html" data-card="19-heap-sort-js-heapifyup-heapifydown-buildheap" data-cat="sorting" data-search-text="heap sort (js, heapifyup &amp; heapifydown &amp; buildheap) ابنِ max-heap، وبعدين بدّل الـ root بآخر عنصر وصغّر الـ heap. ترتيب in-place بضمان o(n log n). heap sort buildheap heapifyup heapifydown in-place max-heap o(n log n) خوارزميات الترتيب">
+      <div class="card-top"><span class="card-num">19</span><span class="card-cat">خوارزميات الترتيب</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Heap Sort (JS, heapifyUp &amp; heapifyDown &amp; BuildHeap)</h3>
+      <p>ابنِ max-heap، وبعدين بدّل الـ root بآخر عنصر وصغّر الـ heap. ترتيب in-place بضمان O(n log n).</p>
+      <div class="card-foot"><span>~13 د</span><span class="ex">2 تمارين</span></div>
+    </a></div>
+    </section>
+<section data-section>
+      <div class="section-head"><h2>الشجر والـ Heap <span style="color:var(--faint);font-weight:500;font-size:14px">Trees & Heaps</span></h2><span class="line"></span><span class="count">5 دروس</span></div>
+      <div class="grid"><a class="card" href="lessons/14-binary-tree-part-1.html" data-card="14-binary-tree-part-1" data-cat="trees" data-search-text="binary tree part 1 مصطلحات الشجرة، أنواعها (full / complete / perfect / degenerate)، وخصائصها الرياضية، وتمثيلها في array. binary tree root leaf height depth complete perfect full degenerate array representation الشجر والـ heap">
+      <div class="card-top"><span class="card-num">14</span><span class="card-cat">الشجر والـ Heap</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Binary Tree Part 1</h3>
+      <p>مصطلحات الشجرة، أنواعها (full / complete / perfect / degenerate)، وخصائصها الرياضية، وتمثيلها في array.</p>
+      <div class="card-foot"><span>~11 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/15-binary-tree-part-2-js.html" data-card="15-binary-tree-part-2-js" data-cat="trees" data-search-text="binary tree part 2 (js) تنفيذ الشجرة في javascript: الإدخال والبحث في bst، الأربع طرق للطَوف (traversals)، والحذف بحالاته التلاتة. binary search tree bst insert search traversal inorder preorder postorder level order delete الشجر والـ heap">
+      <div class="card-top"><span class="card-num">15</span><span class="card-cat">الشجر والـ Heap</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Binary Tree Part 2 (JS)</h3>
+      <p>تنفيذ الشجرة في JavaScript: الإدخال والبحث في BST، الأربع طرق للطَوف (traversals)، والحذف بحالاته التلاتة.</p>
+      <div class="card-foot"><span>~13 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/16-avl-tree-part-1.html" data-card="16-avl-tree-part-1" data-cat="trees" data-search-text="avl tree part 1 ليه الـ bst العادية بتنهار، ومعامل التوازن، والدورانات الأربعة (ll / rr / lr / rl) بالرسم. avl balance factor rotation ll rr lr rl self-balancing height الشجر والـ heap">
+      <div class="card-top"><span class="card-num">16</span><span class="card-cat">الشجر والـ Heap</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>AVL Tree Part 1</h3>
+      <p>ليه الـ BST العادية بتنهار، ومعامل التوازن، والدورانات الأربعة (LL / RR / LR / RL) بالرسم.</p>
+      <div class="card-foot"><span>~12 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/17-avl-tree-part-2-js.html" data-card="17-avl-tree-part-2-js" data-cat="trees" data-search-text="avl tree part 2 (js) تنفيذ avl كامل: الارتفاعات، الدورانات الأربعة، الإدخال بإعادة التوازن، والحذف. avl implementation rotation balance factor insert delete height الشجر والـ heap">
+      <div class="card-top"><span class="card-num">17</span><span class="card-cat">الشجر والـ Heap</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>AVL Tree Part 2 (JS)</h3>
+      <p>تنفيذ AVL كامل: الارتفاعات، الدورانات الأربعة، الإدخال بإعادة التوازن، والحذف.</p>
+      <div class="card-foot"><span>~12 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/18-binary-heap-vs-priority-queue.html" data-card="18-binary-heap-vs-priority-queue" data-cat="trees" data-search-text="binary heap vs priority queue الفرق بين الـ adt والتنفيذ: الـ priority queue فكرة، والـ binary heap أشهر طريقة تعملها. مع الكود الكامل. heap priority queue min-heap max-heap heapify complete tree o(log n) الشجر والـ heap">
+      <div class="card-top"><span class="card-num">18</span><span class="card-cat">الشجر والـ Heap</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Binary Heap Vs Priority Queue</h3>
+      <p>الفرق بين الـ ADT والتنفيذ: الـ Priority Queue فكرة، والـ Binary Heap أشهر طريقة تعملها. مع الكود الكامل.</p>
+      <div class="card-foot"><span>~12 د</span><span class="ex">2 تمارين</span></div>
+    </a></div>
+    </section>
+<section data-section>
+      <div class="section-head"><h2>الجراف وأقصر طريق <span style="color:var(--faint);font-weight:500;font-size:14px">Graphs & Shortest Path</span></h2><span class="line"></span><span class="count">7 دروس</span></div>
+      <div class="grid"><a class="card" href="lessons/20-graph-bfs-dfs.html" data-card="20-graph-bfs-dfs" data-cat="graphs" data-search-text="graph (bfs &amp; dfs) مصطلحات الجراف، والفرق بين bfs (مستوى مستوى) وdfs (غور في العمق)، وكل واحد بيستخدم في إيه. graph vertex edge bfs dfs queue stack visited connected dag cycle الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">20</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Graph (BFS &amp; DFS)</h3>
+      <p>مصطلحات الجراف، والفرق بين BFS (مستوى مستوى) وDFS (غور في العمق)، وكل واحد بيستخدم في إيه.</p>
+      <div class="card-foot"><span>~12 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/21-adjacency-list-vs-matrix-bfs-dfs-js.html" data-card="21-adjacency-list-vs-matrix-bfs-dfs-js" data-cat="graphs" data-search-text="adjacency list vs. matrix + bfs &amp; dfs (js) طريقتين لتخزين الجراف في الكود، وتكلفة كل واحدة، مع تنفيذ bfs و dfs على الاتنين. adjacency list adjacency matrix bfs dfs sparse dense visited cycle detection الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">21</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Adjacency List Vs. Matrix + BFS &amp; DFS (JS)</h3>
+      <p>طريقتين لتخزين الجراف في الكود، وتكلفة كل واحدة، مع تنفيذ BFS و DFS على الاتنين.</p>
+      <div class="card-foot"><span>~14 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/22-weighted-shortest-path-dag-relaxation.html" data-card="22-weighted-shortest-path-dag-relaxation" data-cat="graphs" data-search-text="weighted shortest path (dag relaxation) الحواف بقى ليها أوزان، والهدف أقصر مسار. ليه الـ dag حالة خاصة بتتحل بمرور واحد، وإيه هي الـ relaxation. weighted graph shortest path relaxation dag topological order negative weights الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">22</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Weighted Shortest Path (DAG Relaxation)</h3>
+      <p>الحواف بقى ليها أوزان، والهدف أقصر مسار. ليه الـ DAG حالة خاصة بتتحل بمرور واحد، وإيه هي الـ relaxation.</p>
+      <div class="card-foot"><span>~11 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/23-topological-sort-js.html" data-card="23-topological-sort-js" data-cat="graphs" data-search-text="topological sort (js) ترتيب المهام حسب الاعتماديات: خوارزمية kahn بالـ indegree، ونسخة الـ dfs بالـ postorder، وكشف الدورات. topological sort kahn indegree dag dfs postorder cycle detection الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">23</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Topological Sort (JS)</h3>
+      <p>ترتيب المهام حسب الاعتماديات: خوارزمية Kahn بالـ indegree، ونسخة الـ DFS بالـ postorder، وكشف الدورات.</p>
+      <div class="card-foot"><span>~13 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/24-dag-relaxation-js.html" data-card="24-dag-relaxation-js" data-cat="graphs" data-search-text="dag relaxation (js) تنفيذ أقصر مسار في dag: ترتيب طوبولوجي + relaxation بمرور واحد، مع استرجاع المسار نفسه. dag relaxation shortest path topological sort parent array path reconstruction longest path الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">24</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>DAG Relaxation (JS)</h3>
+      <p>تنفيذ أقصر مسار في DAG: ترتيب طوبولوجي + relaxation بمرور واحد، مع استرجاع المسار نفسه.</p>
+      <div class="card-foot"><span>~12 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/25-dijkstras-algorithm-js.html" data-card="25-dijkstras-algorithm-js" data-cat="graphs" data-search-text="dijkstra's algorithm (js) أقصر مسار في جراف بأوزان غير سالبة: اختار الأقرب، ثبّته، وحدّث جيرانه. مع تنفيذ بالـ min-heap. dijkstra shortest path greedy priority queue non-negative o((v+e) log v) الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">25</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Dijkstra's Algorithm (JS)</h3>
+      <p>أقصر مسار في جراف بأوزان غير سالبة: اختار الأقرب، ثبّته، وحدّث جيرانه. مع تنفيذ بالـ min-heap.</p>
+      <div class="card-foot"><span>~14 د</span><span class="ex">2 تمارين</span></div>
+    </a><a class="card" href="lessons/26-bellman-ford-js-the-last-lesson.html" data-card="26-bellman-ford-js-the-last-lesson" data-cat="graphs" data-search-text="bellman ford (js) — the last lesson أقصر مسار مع أوزان سالبة: راخي كل الحواف v-1 مرة، وكشف الـ negative cycle. آخر درس في الكورس. bellman ford negative weights negative cycle relaxation edge list o(ve) spfa الجراف وأقصر طريق">
+      <div class="card-top"><span class="card-num">26</span><span class="card-cat">الجراف وأقصر طريق</span><span class="card-done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></span></div>
+      <h3>Bellman Ford (JS) — The Last Lesson</h3>
+      <p>أقصر مسار مع أوزان سالبة: راخي كل الحواف V-1 مرة، وكشف الـ negative cycle. آخر درس في الكورس.</p>
+      <div class="card-foot"><span>~13 د</span><span class="ex">2 تمارين</span></div>
+    </a></div>
+    </section>
+    <div class="empty" data-empty style="display:none">مفيش درس بالاسم ده. جرّب كلمة تانية أو ارجع لكل الدروس.</div>
+    <div style="height:40px"></div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>مرجع شخصي لـ Mostafa — 2026</span>
+    <span>اختصارات: <kbd>/</kbd> بحث &nbsp;·&nbsp; <kbd>T</kbd> تبديل الوضع</span>
+  </div>
+</footer>
+<script src="./assets/app.js"></script>
+</body>
+</html>

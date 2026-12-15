@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Graph (BFS &amp; DFS) — DSA Reference</title>
+<meta name="description" content="مصطلحات الجراف، والفرق بين BFS (مستوى مستوى) وDFS (غور في العمق)، وكل واحد بيستخدم في إيه."/>
+<meta name="theme-color" content="#05080e"/>
+<script>(function(){try{var t=localStorage.getItem("dsa:theme");document.documentElement.setAttribute("data-theme",t?JSON.parse(t):"dark");}catch(e){}})();</script>
+<link rel="stylesheet" href="../assets/fonts.css"/>
+<link rel="stylesheet" href="../assets/style.css"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%25230a1020%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22monospace%22%20font-size%3D%2226%22%20fill%3D%22%25238ea2ff%22%20text-anchor%3D%22middle%22%3EDS%3C%2Ftext%3E%3C%2Fsvg%3E"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="logo">DS</span>
+      <span>Data Structures &amp; Algorithms<small>مرجع المذاكرة — JavaScript</small></span>
+    </a>
+    <span class="spacer"></span>
+    <button class="icon-btn" data-theme-toggle type="button" aria-label="تبديل الوضع الليلي والنهاري" title="Dark / Light (T)">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="read-progress"><i></i></div>
+<main class="wrap"><div class="lesson-shell">
+  <div>
+    <nav class="crumbs"><a href="../index.html">الفهرس</a><span class="sep">/</span><span>الجراف وأقصر طريق</span><span class="sep">/</span><span>Graph (BFS &amp; DFS)</span></nav>
+    <header class="lesson-head">
+      <div class="lesson-kicker">
+        <span class="badge accent">LESSON 20</span>
+        <span class="badge">الجراف وأقصر طريق</span>
+        <span class="badge teal">2 تمارين</span>
+        <span class="badge">~12 دقيقة</span>
+      </div>
+      <h1>Graph (BFS &amp; DFS)</h1>
+      <p class="sub">مصطلحات الجراف، والفرق بين BFS (مستوى مستوى) وDFS (غور في العمق)، وكل واحد بيستخدم في إيه.</p>
+      <div class="lesson-actions">
+        <button class="btn" data-done-toggle="20-graph-bfs-dfs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span>وسم كمذاكرة</span></button>
+        <button class="btn" data-expand-all type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg><span>افتح كل الحلول</span></button>
+      </div>
+    </header>
+    <article class="prose"><p class="lead">الجراف هو الـ structure الأكتر عمومية: بيوصف أي علاقة بين أي حاجات (أصدقاء، مدن وطرق، صفحات وروابط، مهام واعتماديات). والمرور عليه بطريقتين: BFS أو DFS.</p><h2 id="sec-1">المصطلحات</h2><ul><li><strong>Vertex (node)</strong>: نقطة في الجراف.</li><li><strong>Edge</strong>: خط بيوصل بين نقطتين.</li><li><strong>Undirected</strong>: الحافة في الاتجاهين (صداقة). <strong>Directed</strong>: الحافة في اتجاه واحد (متابعة في تويتر) وبتتسمى arrow أو arc.</li><li><strong>Weighted</strong>: الحافة ليها وزن/تكلفة (مسافة، وقت، سعر).</li><li><strong>Degree</strong>: عدد الحواف على الـ vertex. في directed: <strong>in-degree</strong> (داخلة) و <strong>out-degree</strong> (خارجة).</li><li><strong>Path</strong>: سلسلة من الحواف بين نقطتين. <strong>Simple path</strong>: من غير تكرار nodes.</li><li><strong>Cycle</strong>: مسار بيرجع لنفس النقطة.</li><li><strong>Connected</strong>: كل النقط موصولة ببعض. في directed: <strong>strongly connected</strong>.</li><li><strong>DAG</strong>: Directed Acyclic Graph — directed من غير cycles. مهم جدًا في الجدولة والاعتماديات.</li><li><strong>Adjacent</strong>: نقطتين بينهم حافة.</li></ul><h2 id="sec-2">الجراف اللي هنشتغل عليه</h2><figure class="diagram"><svg viewBox="0 0 680 330" width="680" role="img" xmlns="http://www.w3.org/2000/svg"><defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
+<marker id="arwd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--border-strong)"/></marker>
+</defs><line x1="105.0" y1="142.0" x2="225.0" y2="78.0" class="dg-line"/><line x1="105.0" y1="158.0" x2="225.0" y2="222.0" class="dg-line"/><line x1="257.0" y1="70.0" x2="383.0" y2="70.0" class="dg-line"/><line x1="252.0" y1="82.0" x2="388.0" y2="218.0" class="dg-line"/><line x1="256.5" y1="225.8" x2="533.5" y2="154.2" class="dg-line"/><line x1="400.0" y1="87.0" x2="400.0" y2="213.0" class="dg-line"/><line x1="415.0" y1="222.0" x2="535.0" y2="158.0" class="dg-line"/><circle class="dg-box-a" cx="90" cy="150" r="17"/><text x="90" y="150" class="dg-txt">A</text><circle class="dg-box" cx="240" cy="70" r="17"/><text x="240" y="70" class="dg-txt">B</text><circle class="dg-box" cx="240" cy="230" r="17"/><text x="240" y="230" class="dg-txt">C</text><circle class="dg-box" cx="400" cy="70" r="17"/><text x="400" y="70" class="dg-txt">D</text><circle class="dg-box" cx="400" cy="230" r="17"/><text x="400" y="230" class="dg-txt">E</text><circle class="dg-box" cx="550" cy="150" r="17"/><text x="550" y="150" class="dg-txt">F</text><text x="90" y="196" class="dg-lbl" fill="var(--accent)" text-anchor="middle">start</text><text x="90" y="290" class="dg-lbl" text-anchor="middle" fill="var(--accent-2)">BFS: A B C D E F</text><text x="90" y="310" class="dg-lbl" text-anchor="middle" fill="#f0a35e">DFS: A B D E F C</text></svg>
+<figcaption>نفس الجراف، ترتيبين مختلفين: BFS بيمشي مستوى مستوى (queue)، وDFS بيغور في العمق الأول (stack).</figcaption></figure><div class="code"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="label">JavaScript</span><button class="copy" data-copy type="button" aria-label="انسخ الكود"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>انسخ</span></button></div><pre><span class="ln" data-n="1"><span class="tok-com">// A: B, C</span></span><span class="ln" data-n="2"><span class="tok-com">// B: A, D, E</span></span><span class="ln" data-n="3"><span class="tok-com">// C: A, F</span></span><span class="ln" data-n="4"><span class="tok-com">// D: B, E</span></span><span class="ln" data-n="5"><span class="tok-com">// E: B, D, F</span></span><span class="ln" data-n="6"><span class="tok-com">// F: C, E</span></span></pre><template>// A: B, C
+// B: A, D, E
+// C: A, F
+// D: B, E
+// E: B, D, F
+// F: C, E</template></div><h2 id="sec-3">BFS: مستوى مستوى</h2><p><strong>Breadth-First Search</strong> بيبدأ من نقطة، ويزور كل جيرانها (المستوى 1)، وبعدين جيران الجيران (المستوى 2)، وهكذا. بيستخدم <strong>Queue</strong> (FIFO).</p><p><strong>الفكرة:</strong></p><ol><li>حط نقطة البداية في الـ queue وعلّمها <strong>visited</strong>.</li><li>طلّع نقطة من الـ queue، وضيف كل جيرانها اللي <strong>لسه مش visited</strong> للـ queue وعلّمهم.</li><li>كرر لحد ما الـ queue تفضى.</li></ol><p><strong>من A على الجراف فوق:</strong> <code>A → B → C → D → E → F</code></p><ul><li>المستوى 0: <code>A</code></li><li>المستوى 1: <code>B, C</code></li><li>المستوى 2: <code>D, E, F</code></li></ul><div class="callout tip"><span class="ico">✓</span><div><p><strong>أهم خاصية في BFS:</strong> في جراف <strong>غير موزون</strong> (كل الحواف بنفس التكلفة)، BFS بيعطي <strong>أقصر مسار</strong> (أقل عدد حواف) من البداية لأي نقطة. السبب: أول مرة توصل لنقطة، بتكون وصلتها بأقل عدد خطوات ممكن، لأنك بتستكشف بالترتيب.</p></div></div><h2 id="sec-4">DFS: غور في العمق</h2><p><strong>Depth-First Search</strong> بيبدأ من نقطة، ويمشي مع أول جار، ويكمّل مع أول جار له، لحد ما ميقدرش يكمّل، وبعدين يرجع (backtrack). بيستخدم <strong>Stack</strong> أو <strong>recursion</strong>.</p><p><strong>من A على الجراف فوق:</strong> <code>A → B → D → E → F → C</code></p><p>الترتيب بيعتمد على ترتيب الجيران في القائمة، لكن الفكرة: بنغور لأقصى عمق قبل ما نرجع.</p><p>@@table</p><div class="table-wrap"><table><thead><tr><th></th><th>BFS</th><th>DFS</th></tr></thead><tbody><tr><td>الـ structure</td><td>Queue (FIFO)</td><td>Stack / recursion (LIFO)</td></tr><tr><td>الترتيب</td><td>مستوى مستوى</td><td>غور في العمق</td></tr><tr><td>أقصر مسار (unweighted)</td><td>✅</td><td>❌</td></tr><tr><td>استهلاك الميموري</td><td>O(عرض الجراف) — ممكن كبير</td><td>O(ارتفاع المسار) — عادة أقل</td></tr><tr><td>كشف cycle</td><td>✅</td><td>✅ (أسهل)</td></tr><tr><td>الـ topological sort</td><td>✅ (Kahn)</td><td>✅ (postorder)</td></tr><tr><td>أمثلة</td><td>أقصر طريق في متاهة، social network levels</td><td>كشف الدورات، حل المتاهة، المكونات المتصلة</td></tr></tbody></table></div><div class="callout warn"><span class="ico">!</span><div><p><strong>الـ <code>visited</code> مش اختياري.</strong> في جراف فيها cycle، من غير <code>visited</code> هتفضل تلف للأبد. ولازم تعلّم الـ node <strong>لحظة ما تحطها في الـ queue/stack</strong>، مش لما تطلعها، وإلا هتتحط أكتر من مرة.</p></div></div><section class="exercises" id="exercises">
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>تمارين محلولة</h2>
+  <p class="hint">جرّب تحل التمرين بنفسك الأول، وبعدين افتح الحل واقارن خطواتك.</p>
+  <article class="ex"><div class="ex-head"><span class="ex-idx">EXERCISE 1</span><h3>ترتيب BFS و DFS</h3></div><div class="ex-body"><p>على جراف تاني:</p><div class="code"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="label">JavaScript</span><button class="copy" data-copy type="button" aria-label="انسخ الكود"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>انسخ</span></button></div><pre><span class="ln" data-n="1"><span class="tok-com">// A: B, C</span></span><span class="ln" data-n="2"><span class="tok-com">// B: D</span></span><span class="ln" data-n="3"><span class="tok-com">// C: D, E</span></span><span class="ln" data-n="4"><span class="tok-com">// D: F</span></span><span class="ln" data-n="5"><span class="tok-com">// E: F</span></span></pre><template>// A: B, C
+// B: D
+// C: D, E
+// D: F
+// E: F</template></div><ol><li>اكتب ترتيب BFS من A (بافتراض إن الجيران بيتزاروا بالترتيب الأبجدي).</li><li>اكتب ترتيب DFS من A بنفس الافتراض.</li><li>إيه أقصر مسار من A لـ F؟</li></ol></div><details class="solution"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>الحل بالتفصيل</summary><div class="sol-inner"><p><strong>1) BFS:</strong></p><ul><li>المستوى 0: <code>A</code></li><li>المستوى 1: <code>B, C</code></li><li>المستوى 2: <code>D</code> (من B)، <code>E</code> (من C). ملاحظة: <code>D</code> موجود في قائمة B و C، بس بيتزار مرة واحدة.</li><li>المستوى 3: <code>F</code></li></ul><p>BFS: A, B, C, D, E, F</p><p><strong>2) DFS:</strong></p><ul><li><code>A</code> → أول جار <code>B</code></li><li><code>B</code> → <code>D</code></li><li><code>D</code> → <code>F</code></li><li><code>F</code> → مفيش جيران جدد، نرجع</li><li><code>D</code> خلص، نرجع لـ <code>B</code>، خلص، نرجع لـ <code>A</code></li><li><code>A</code> → الجار التاني <code>C</code></li><li><code>C</code> → <code>D</code> (متزار)، بعدين <code>E</code></li><li><code>E</code> → <code>F</code> (متزار)</li></ul><p>DFS: A, B, D, F, C, E</p><p><strong>3) أقصر مسار من A لـ F:</strong> <code>A → B → D → F</code> أو <code>A → C → D → F</code>، الاتنين طولهم 3 حواف. BFS بيلاقيهم في نفس المستوى، ومستحيل يكون فيه مسار أقصر لأن F ظهرت أول مرة في المستوى 3.</p><p><strong>ملاحظة:</strong> لو سألنا عن المسار نفسه مش الطول بس، محتاجين نحتفظ بـ <code>parent</code> لكل node وقت الـ BFS، وبعدين نمشي بالعكس من الهدف.</p></div></details></article>
+<article class="ex"><div class="ex-head"><span class="ex-idx">EXERCISE 2</span><h3>إمتى تستخدم مين؟</h3></div><div class="ex-body"><p>اختار BFS أو DFS لكل حالة وعلّل:</p><ol><li>أقصر عدد نقلات في لعبة شطرنج من وضع لوضع.</li><li>كشف إن كان في dependency cycle بين مهام.</li><li>البحث عن أي طريق في متاهة (مش الأقصر).</li><li>تحديد مستويات الأصدقاء في شبكة اجتماعية.</li></ol></div><details class="solution"><summary><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>الحل بالتفصيل</summary><div class="sol-inner"><ol><li><strong>BFS</strong>. كل نقلة تكلفتها 1 (unweighted)، وBFS بيضمن أول وصول بأقل عدد خطوات. DFS ممكن يلاقي طريق طويل جدًا الأول.</li><li><strong>DFS</strong>. كشف الـ cycle أسهل مع DFS: لو لقيت node في حالة «بيتزار دلوقتي» (في الـ recursion stack) ووصلتلها تاني، يبقى فيه cycle. (الدرس 23 هيوريك الطريقة الكاملة.)</li><li><strong>DFS</strong>. مش محتاج الأقصر، ومحتاج مساحة أقل. DFS بيمشي لعمق كبير ويرجع، فممكن يوصل بسرعة لو الطريق بعيد.</li><li><strong>BFS</strong>. المفهوم نفسه «مستوى» = مسافة بعدد الحواف من الشخص. BFS بيعطيك الطبقات بشكل طبيعي.</li></ol><p><strong>القاعدة العملية:</strong> لو السؤال فيه «أقل عدد خطوات» أو «أقرب» → <strong>BFS</strong>. لو السؤال «فيه دورة؟» أو «هل ممكن أوصل؟» أو محتاج ترتيب حسب الاعتماديات → <strong>DFS</strong>.</p></div></details></article>
+</section></article>
+    <nav class="pager"><a href="19-heap-sort-js-heapifyup-heapifydown-buildheap.html"><small>السابق</small><strong>Heap Sort (JS, heapifyUp &amp; heapifyDown &amp; BuildHeap)</strong></a><a class="next" href="21-adjacency-list-vs-matrix-bfs-dfs-js.html"><small>التالي</small><strong>Adjacency List Vs. Matrix + BFS &amp; DFS (JS)</strong></a></nav>
+  </div>
+  <aside class="toc"><div class="toc-title">في الدرس</div><ol><li><a href="#sec-1">المصطلحات</a></li><li><a href="#sec-2">الجراف اللي هنشتغل عليه</a></li><li><a href="#sec-3">BFS: مستوى مستوى</a></li><li><a href="#sec-4">DFS: غور في العمق</a></li><li><a href="#exercises">تمارين محلولة</a></li></ol><div class="toc-next"><a href="21-adjacency-list-vs-matrix-bfs-dfs-js.html"><small>الدرس الجاي</small><span>21 · Adjacency List Vs. Matrix + BFS &amp; DFS (JS)</span></a></div></aside>
+</div></main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>مرجع شخصي لـ Mostafa — 2026</span>
+    <span>اختصارات: <kbd>/</kbd> بحث &nbsp;·&nbsp; <kbd>T</kbd> تبديل الوضع</span>
+  </div>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
