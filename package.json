@@ -1,0 +1,10 @@
+{
+  "name": "dsa-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Arabic reference site for data structures and algorithms (26 lessons, JS).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
